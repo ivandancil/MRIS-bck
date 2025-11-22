@@ -16,11 +16,21 @@ use App\Http\Controllers\Api\SystemLogController;
 use App\Http\Controllers\Api\UploadImageController;
 use App\Http\Controllers\Api\DocumentParseController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
+use App\Http\Controllers\Api\InventoryController;
+use App\Http\Controllers\Api\DailyPurchaseController;
+
 
 
     // Public Routes
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register', [AuthController::class, 'register']);
+
+        // =======================
+            // 🧾 Inventory Management
+            // =======================
+            Route::apiResource('inventories', InventoryController::class);
+
+
 
 // Protected Routes
 Route::middleware(['auth:sanctum'])->group(function () {
@@ -65,7 +75,15 @@ Route::middleware(['auth:sanctum'])->group(function () {
             ]);
         });
 
+
         Route::apiResource('users', UserController::class);
+
+ // Daily Purchases
+ Route::get('/daily-purchased', [InventoryController::class, 'dailyPurchased']);
+    Route::get('/daily-purchases', [DailyPurchaseController::class, 'index']);
+    Route::post('/daily-purchases', [DailyPurchaseController::class, 'store']);
+    Route::delete('/daily-purchases/{id}', [DailyPurchaseController::class, 'destroy']);
+
         Route::get('/system-logs', [SystemLogController::class, 'index']);
         Route::post('/system-logs', [SystemLogController::class, 'store']);
         Route::get('/user-logs', [UserLogController::class, 'index']);
