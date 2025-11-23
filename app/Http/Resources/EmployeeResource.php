@@ -24,6 +24,7 @@ class EmployeeResource extends JsonResource
             'middlename'   => $this->middlename ?? null, // Nullable field
             'sex'          => $this->sex,
             'dateOfBirth'  => $this->dateOfBirth,
+            'age' => $this->age,  // <-- auto-computed
             'civilStatus'  => $this->civilStatus,
             'phoneNumber'  => $this->phoneNumber,
             'email'        => $this->email,

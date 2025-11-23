@@ -29,7 +29,7 @@ Route::post('/register', [AuthController::class, 'register']);
             // 🧾 Inventory Management
             // =======================
             Route::apiResource('inventories', InventoryController::class);
-
+            Route::get('/items/search', [InventoryController::class, 'search']);
 
 
 // Protected Routes
@@ -62,6 +62,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::get('/documents', [DocumentController::class, 'index']); // to list uploaded PDS
         // Route to delete a file by ID
         Route::delete('files/{id}', [DocumentController::class, 'delete']);
+
+        // Get the next available Employee ID
+            Route::get('/employees/next-id', [EmployeeController::class, 'getNextEmployeeID']);
 
 
         // Admin-only Resources

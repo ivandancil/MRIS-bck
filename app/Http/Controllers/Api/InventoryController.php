@@ -123,4 +123,18 @@ class InventoryController extends Controller
     return response()->json($purchases, 200);
 }
 
+public function search(Request $request)
+{
+    $name = $request->query('name');
+
+    if (!$name) {
+        return response()->json([]);
+    }
+
+    $items = Inventory::where('item_name', 'LIKE', "%$name%")->get();
+
+    return response()->json($items);
+}
+
+
 }

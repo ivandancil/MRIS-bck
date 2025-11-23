@@ -20,7 +20,6 @@ class Employee extends Model
         'dateOfBirth',
         'civilStatus',
         'phoneNumber',
-        'email',
         'address',
         'jobPosition',
     ];
@@ -28,5 +27,11 @@ class Employee extends Model
     public function leaveRequests()
     {
         return $this->hasMany(LeaveRequest::class, 'user_id'); 
+    }
+
+      // Accessor to compute age
+    public function getAgeAttribute()
+    {
+        return \Carbon\Carbon::parse($this->dateOfBirth)->age;
     }
 }
