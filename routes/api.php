@@ -18,7 +18,8 @@ use App\Http\Controllers\Api\DocumentParseController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use App\Http\Controllers\Api\InventoryController;
 use App\Http\Controllers\Api\DailyPurchaseController;
-
+use App\Http\Controllers\Api\RequestController;
+use App\Http\Controllers\Api\RequestItemController;
 
 
     // Public Routes
@@ -30,6 +31,17 @@ Route::post('/register', [AuthController::class, 'register']);
             // =======================
             Route::apiResource('inventories', InventoryController::class);
             Route::get('/items/search', [InventoryController::class, 'search']);
+
+            Route::post('/requests', [RequestController::class, 'store']);
+Route::get('/requests', [RequestController::class, 'index']);
+Route::get('/requests/{id}', [RequestController::class, 'show']);
+Route::put('/requests/{id}', [RequestController::class, 'update']);
+
+// DELETE whole request
+Route::delete('/requests/{id}', [RequestController::class, 'destroyRequest']);
+
+// DELETE single request item
+Route::delete('/request-items/{id}', [RequestItemController::class, 'destroy']);
 
 
 // Protected Routes
