@@ -23,6 +23,8 @@ return new class extends Migration
             $table->string('amount')->nullable();
             $table->string('supplier')->nullable();
             $table->text('description')->nullable();
+            $table->string('control_number')->unique()->nullable();
+
 
             $table->timestamps();
         });

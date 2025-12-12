@@ -34,7 +34,6 @@ public function store(HttpRequest $request)
             $item['amount'] = (float)$item['quantity'] * (float)$item['unitPrice'];
         }
 
-        // Create request item with proper mapping
         $req->items()->create([
             'date'        => $item['date'] ?? null,
             'item_name'   => $item['itemName'],
