@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('inventories', function (Blueprint $table) {
             $table->id();
-           $table->string('item_code'); 
-            $table->string('item_name');
+            $table->string('item_code')->unique(); // ✅ required
+            $table->string('item_name'); // 
             $table->string('category');
             $table->string('model')->nullable();
             $table->integer('qty');
