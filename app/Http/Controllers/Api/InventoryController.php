@@ -21,21 +21,28 @@ class InventoryController extends Controller
     /**
      * Store new inventory item
      */
+
+    
+
  public function store(Request $request)
 {
-    $request->validate([
-        'item_code' => 'required',
-        'item_name' => 'required|string',
-        'category' => 'required|string',
-        'model' => 'nullable|string',
-        'qty' => 'required|integer',
-        'unit' => 'required|string',
-        'unit_cost' => 'required|numeric',
-        'supplier' => 'nullable|string',
-        'last_purchased' => 'nullable|date',
-    ]);
+   \Log::info('Incoming inventory request:', $request->all());
 
-    $inventory = Inventory::create($request->all());
+$validated = $request->validate([
+    'item_code' => 'required',
+    'item_name' => 'required|string',
+    'category' => 'required|string',
+    'model' => 'nullable|string',
+    'qty' => 'required|integer',
+    'unit' => 'required|string',
+    'unit_cost' => 'required|numeric',
+    'supplier' => 'nullable|string',
+    'last_purchased' => 'nullable|date',
+    'receipt_number' => 'nullable|string',
+]);
+
+$inventory = Inventory::create($validated);
+
 
     // Add daily purchase record
     DailyPurchase::create([

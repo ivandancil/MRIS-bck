@@ -21,6 +21,7 @@ class Inventory extends Model
         'unit_cost',
         'supplier',
         'last_purchased',
+         'receipt_number',
     ];
 
     protected $casts = [
